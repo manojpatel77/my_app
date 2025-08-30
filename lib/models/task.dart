@@ -5,6 +5,7 @@ class Task {
 
   Task({required this.id, required this.name, required this.completed});
 
+  // this factory lets us easily make a Task object from firebase data
   factory Task.fromMap(String id, Map<String, dynamic> data) {
     return Task(
       id: id,

@@ -8,6 +8,7 @@ import 'firebase_options.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // initialize firebase for the app
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(const MyApp());
@@ -18,6 +19,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // using provider to manage state across the app
     return ChangeNotifierProvider(
       create: (context) => TaskProvider(),
       child: const MaterialApp(home: Home_Page()),
